@@ -1,6 +1,5 @@
--- Create Database
-CREATE DATABASE IF NOT EXISTS pharmacy_db;
-USE pharmacy_db;
+-- Run inside your Hostinger database (u170619435_pharma2)
+-- Do NOT include CREATE DATABASE or USE statements on Hostinger
 
 -- Medicines Table
 CREATE TABLE IF NOT EXISTS medicines (

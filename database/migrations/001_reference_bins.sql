@@ -1,8 +1,7 @@
 -- ============================================================
 -- Migration 001: Reference Medicine System + Bin Card Architecture
+-- Run this inside your Hostinger database (u170619435_pharma2)
 -- ============================================================
-
-USE pharmacy_db;
 
 -- Reference Medicines (medicine intelligence layer - NOT live stock)
 CREATE TABLE IF NOT EXISTS reference_medicines (
