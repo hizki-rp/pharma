@@ -1,24 +1,28 @@
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Package, 
-  ShoppingCart, 
-  AlertTriangle, 
-  Calendar, 
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  AlertTriangle,
+  Calendar,
   FileText,
   Upload,
-  X
+  X,
+  Layers,
+  BookOpen,
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 const menuItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
-  { icon: Package, label: 'Inventory', path: '/inventory' },
-  { icon: ShoppingCart, label: 'Sales', path: '/sales' },
-  { icon: AlertTriangle, label: 'Low Stock', path: '/low-stock' },
-  { icon: Calendar, label: 'Expiry Monitor', path: '/expiry' },
-  { icon: FileText, label: 'Reports', path: '/reports' },
-  { icon: Upload, label: 'JSON Import', path: '/import' },
+  { icon: LayoutDashboard, label: 'Dashboard',    path: '/' },
+  { icon: Package,         label: 'Inventory',    path: '/inventory' },
+  { icon: ShoppingCart,    label: 'Sales',        path: '/sales' },
+  { icon: Layers,          label: 'Bin Cards',    path: '/bins' },
+  { icon: BookOpen,        label: 'Reference DB', path: '/reference' },
+  { icon: AlertTriangle,   label: 'Low Stock',    path: '/low-stock' },
+  { icon: Calendar,        label: 'Expiry Monitor', path: '/expiry' },
+  { icon: FileText,        label: 'Reports',      path: '/reports' },
+  { icon: Upload,          label: 'JSON Import',  path: '/import' },
 ];
 
 interface SidebarProps {
@@ -31,15 +35,13 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Mobile Overlay */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           onClick={onClose}
         />
       )}
 
-      {/* Sidebar */}
       <div className={cn(
         "fixed lg:static inset-y-0 left-0 z-50 flex h-screen w-64 flex-col border-r bg-card transition-transform duration-300 lg:translate-x-0",
         isOpen ? "translate-x-0" : "-translate-x-full"
@@ -53,10 +55,14 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
             <X className="h-5 w-5" />
           </button>
         </div>
+
         <nav className="flex-1 space-y-1 p-4 overflow-y-auto">
           {menuItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location.pathname === item.path;
+            // Mark /bins/:id as active for /bins
+            const isActive = item.path === '/'
+              ? location.pathname === '/'
+              : location.pathname.startsWith(item.path);
             return (
               <Link
                 key={item.path}
@@ -75,6 +81,12 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
             );
           })}
         </nav>
+
+        <div className="border-t p-4">
+          <p className="text-xs text-muted-foreground text-center">
+            Bin Card + Reference System
+          </p>
+        </div>
       </div>
     </>
   );

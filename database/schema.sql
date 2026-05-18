@@ -38,6 +38,22 @@ CREATE TABLE IF NOT EXISTS sales (
     INDEX idx_customer_name (customer_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ============================================================
+-- Reference Medicine System + Bin Card Architecture
+-- Run database/migrations/001_reference_bins.sql for full setup
+-- ============================================================
+
+-- Quick reference: key new tables added in migration 001:
+--   reference_medicines  – LIDE Ethiopia medicine intelligence layer
+--   reference_barcodes   – multiple barcodes per reference medicine
+--   medicine_aliases     – trade names, local names
+--   pharmacy_categories  – custom operational categories
+--   bins                 – physical shelves, drawers, cabinets
+--   medicine_batches     – actual stock linked to reference + bin
+--   stock_movements      – digital bin card ledger (all qty changes)
+--   count_sessions       – physical inventory count sessions
+--   count_session_items  – items counted per session
+
 -- Sample Data (Optional)
 INSERT INTO medicines (medicine_name, generic_name, category, batch_number, expiry_date, quantity, buy_price, sell_price, supplier, barcode, description) VALUES
 ('Paracetamol 500mg', 'Acetaminophen', 'Pain Relief', 'PCM2026A', '2027-05-01', 150, 10.00, 15.00, 'ABC Pharma', '123456789', 'Pain relief and fever reducer'),

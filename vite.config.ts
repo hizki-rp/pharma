@@ -14,10 +14,10 @@ export default defineConfig({
     minify: false, // Temporarily disable minification to debug production bundle corruption
     rollupOptions: {
       output: {
-        manualChunks: {
-          scanner: ['@zxing/browser'],
-          react: ['react', 'react-dom'],
-          charts: ['recharts'],
+        manualChunks: (id) => {
+          if (id.includes('@zxing')) return 'scanner';
+          if (id.includes('react-dom') || id.includes('react/')) return 'react';
+          if (id.includes('recharts')) return 'charts';
         },
       },
     },

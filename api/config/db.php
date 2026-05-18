@@ -11,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 // Database configuration - Hostinger
 $host = "localhost";
-$db_name = "u170619435_pharma";
-$username = "u170619435_pharma";
+$db_name = "u170619435_pharma2";
+$username = "u170619435_pharma2";
 $password = "Rdplayer@1";
 
 try {
